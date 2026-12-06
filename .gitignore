@@ -1,0 +1,8 @@
+monitoring.db
+monitoring.db-shm
+monitoring.db-wal
+*.db
+*.db-shm
+*.db-wal
+server-monitoring
+.DS_Store

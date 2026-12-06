@@ -1,0 +1,112 @@
+listen: ":8080"
+database: "monitoring.db"
+
+# Interval ping untuk setiap server.
+interval: 15s
+
+# Batas waktu satu kali ping.
+timeout: 3s
+
+# Hapus riwayat pengecekan yang lebih lama dari ini.
+# Gunakan 0s bila ingin menyimpan selamanya.
+retention: 720h
+
+# true  = raw ICMP (butuh root / CAP_NET_RAW)
+# false = unprivileged ICMP (disarankan)
+privileged: false
+
+# Lokasi server monitoring.
+hub:
+  name: Monitor Hub (Jakarta)
+  lat: -6.2088
+  lon: 106.8456
+
+servers:
+  - name: Cloudflare DNS
+    host: 1.1.1.1
+    lat: 37.7749
+    lon: -122.4194
+  - name: Cloudflare DNS Secondary
+    host: 1.0.0.1
+    lat: -33.8688
+    lon: 151.2093
+  - name: Google DNS
+    host: 8.8.8.8
+    lat: 37.4220
+    lon: -122.0841
+  - name: Google DNS Secondary
+    host: 8.8.4.4
+    lat: 39.0438
+    lon: -77.4874
+  - name: Quad9 DNS
+    host: 9.9.9.9
+    lat: 47.3769
+    lon: 8.5417
+  - name: OpenDNS
+    host: 208.67.222.222
+    lat: 37.3382
+    lon: -121.8863
+  - name: GitHub
+    host: github.com
+    lat: 37.7825
+    lon: -122.3910
+  - name: GitLab
+    host: gitlab.com
+    lat: 37.7897
+    lon: -122.3942
+  - name: npm Registry
+    host: registry.npmjs.org
+    lat: 37.8044
+    lon: -122.2712
+  - name: PyPI
+    host: pypi.org
+    lat: 40.7128
+    lon: -74.0060
+  - name: Docker Hub
+    host: hub.docker.com
+    lat: 37.4419
+    lon: -122.1430
+  - name: MDN Web Docs
+    host: developer.mozilla.org
+    lat: 45.5152
+    lon: -122.6784
+  - name: Wikipedia
+    host: en.wikipedia.org
+    lat: 38.9072
+    lon: -77.0369
+  - name: Wikimedia Commons
+    host: commons.wikimedia.org
+    lat: 52.3676
+    lon: 4.9041
+  - name: AWS Homepage
+    host: aws.amazon.com
+    lat: 47.6062
+    lon: -122.3321
+  - name: DigitalOcean
+    host: www.digitalocean.com
+    lat: 40.7282
+    lon: -74.0776
+  - name: Stack Overflow
+    host: stackoverflow.com
+    lat: 40.7061
+    lon: -74.0088
+  - name: Arch Linux
+    host: archlinux.org
+    lat: 50.1109
+    lon: 8.6821
+  - name: Linux Kernel EU (France)
+    host: mirrors.edge.kernel.org
+    lat: 48.8566
+    lon: 2.3522
+  - name: Debian Mirror (Germany)
+    host: ftp.de.debian.org
+    lat: 51.0504
+    lon: 13.7373
+  - name: Ubuntu Mirror (Brazil)
+    host: br.archive.ubuntu.com
+    lat: -25.4284
+    lon: -49.2733
+  - name: NIC Brazil
+    host: registro.br
+    lat: -23.5505
+    lon: -46.6333

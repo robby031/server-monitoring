@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Server Monitor</title>
+  <link rel="stylesheet" href="/static/vendor/pico.min.css">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Server Monitor</h1>
+        <p>Uptime &amp; latency | <span id="overview-range">Last 24 hours</span></p>
+      </div>
+      <div class="toolbar">
+        <span id="connection" class="connection pending" title="Dashboard connection" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="connection-text">Connecting…</span>
+        </span>
+        <select id="range" aria-label="Time range">
+          <option value="1h">Last 1 hour</option>
+          <option value="6h">Last 6 hours</option>
+          <option value="24h" selected>Last 24 hours</option>
+          <option value="7d">Last 7 days</option>
+        </select>
+      </div>
+    </header>
+
+    <section class="overview panel" aria-label="Overview">
+      <div class="metrics">
+        <div class="metric">
+          <span class="metric-label">Monitored servers</span>
+          <strong class="metric-value" id="stat-total">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Servers up</span>
+          <strong class="metric-value value-up" id="stat-up">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Servers down</span>
+          <strong class="metric-value value-down" id="stat-down">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Avg latency</span>
+          <strong class="metric-value" id="stat-latency">—</strong>
+        </div>
+      </div>
+      <div class="gauge-card">
+        <div class="gauge-wrap">
+          <canvas id="uptime-gauge" role="img" aria-labelledby="stat-uptime"></canvas>
+          <div class="gauge-center">
+            <strong id="stat-uptime">-</strong>
+            <span>Uptime</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel world-panel" aria-labelledby="world-heading">
+      <div class="panel-head">
+        <div class="panel-title-group">
+          <h2 id="world-heading">Ping Network Node</h2>
+        </div>
+        <div class="world-controls">
+          <button type="button" id="world-zoom-in" class="world-btn world-btn-icon" aria-label="Zoom in" title="Zoom in">+</button>
+          <button type="button" id="world-zoom-out" class="world-btn world-btn-icon" aria-label="Zoom out" title="Zoom out">-</button>
+          <button type="button" id="world-zoom-reset" class="world-btn" hidden>Reset</button>
+          <button type="button" id="world-ping-btn" class="world-btn">Ping now</button>
+          <button type="button" id="world-toggle-btn" class="world-btn">Pause</button>
+        </div>
+      </div>
+      <div class="world-stage" id="world-stage">
+        <canvas id="world-canvas" role="img" aria-label="2-way ping world map between monitor hub and target servers"></canvas>
+        <div id="world-tooltip" class="world-tooltip" hidden></div>
+        <p id="world-empty" class="chart-empty" hidden>No servers configured.</p>
+      </div>
+      <div class="world-legend">
+        <span><i class="swatch ping-out" aria-hidden="true"></i>Ping node</span>
+        <span><i class="swatch ping-in" aria-hidden="true"></i>Pong node</span>
+        <span><i class="swatch degraded" aria-hidden="true"></i>High latency (&gt;100 ms)</span>
+        <span><i class="swatch down" aria-hidden="true"></i>Unreachable</span>
+        <span class="world-hint">Scroll or drag to zoom | Click a node to ping</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="latency-heading">
+      <div class="panel-head">
+        <h2 id="latency-heading">Server latency</h2>
+        <span class="panel-meta" id="latency-range">Last 24 hours</span>
+      </div>
+      <div class="latency-chart">
+        <canvas id="latency-chart" role="img" aria-label="Latency area chart per server"></canvas>
+        <p id="latency-empty" class="chart-empty" hidden>No latency data for this range.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="heartbeat-heading">
+      <div class="panel-head">
+        <h2 id="heartbeat-heading">Uptime</h2>
+        <span class="panel-meta" id="heartbeat-range">Last 24 hours</span>
+      </div>
+      <div class="heartbeat-body">
+        <div class="heartbeat-main">
+          <div id="heartbeat" class="heartbeat-list">
+            <p class="empty">Waiting for data…</p>
+          </div>
+          <div class="heartbeat-legend">
+            <span><i class="swatch up" aria-hidden="true"></i>Up</span>
+            <span><i class="swatch degraded" aria-hidden="true"></i>Degraded</span>
+            <span><i class="swatch down" aria-hidden="true"></i>Down</span>
+            <span><i class="swatch nodata" aria-hidden="true"></i>No data</span>
+            <span class="updated" id="updated" aria-live="polite">Waiting for data…</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/vendor/chart.umd.min.js"></script>
+  <script src="/static/vendor/d3-array.min.js"></script>
+  <script src="/static/vendor/d3-geo.min.js"></script>
+  <script src="/static/vendor/topojson-client.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+
+</html>
